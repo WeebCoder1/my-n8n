@@ -1,0 +1,10 @@
+zerops:
+  - setup: n8n
+    run:
+      base: docker@latest
+      prepareCommands:
+        - docker image pull n8nio/n8n:1.122.5
+      start: docker run --rm --network=host -e DB_TYPE -e DB_POSTGRESDB_HOST -e DB_POSTGRESDB_PORT -e DB_POSTGRESDB_DATABASE -e DB_POSTGRESDB_USER -e DB_POSTGRESDB_PASSWORD -e DB_POSTGRESDB_SSL_ENABLED -e DB_POSTGRESDB_SSL_REJECT_UNAUTHORIZED -e N8N_ENCRYPTION_KEY -e GENERIC_TIMEZONE -e WEBHOOK_URL -e EXECUTIONS_DATA_SAVE_ON_SUCCESS n8nio/n8n:1.122.5
+      ports:
+        - port: 5678
+          httpSupport: true
